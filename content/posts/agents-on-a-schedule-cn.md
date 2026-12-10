@@ -1,9 +1,9 @@
-Title: 给 agent 排个班
+Title: 给 Agent 排个班
 Date: 2026-12-11 03:00
 Slug: agents-on-a-schedule-cn
 Category: Notes
 Tags: AI, Workflow, Agent
-Summary: 通过定时任务驱动 agent 完成大型任务，同时尽量赶上 agent 的脚步。
+Summary: 通过定时任务驱动 agent 自主工作，同时尽量赶上 agent 的脚步。
 
 [English version]({filename}agents-on-a-schedule.md).
 
