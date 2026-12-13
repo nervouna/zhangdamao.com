@@ -31,6 +31,8 @@ My three main projects are the input method [InkFlow](https://github.com/nervoun
 | Alfred | Autonomous development every four hours, operations check once a day | Review and planning every Sunday |
 | Real Coffee | A run every hour, as long as the development lock is free | Not switched on yet |
 
+From December 8 through 10, I counted 87 unattended development runs in the logs, [18 for Alfred](https://github.com/nervouna/alfred/issues/255) and [69 for Real Coffee](https://github.com/nervouna/real-coffee/issues/170). I pay for subscriptions, so I don't have a dollar figure for those runs.
+
 InkFlow is the most stable of the three and has the longest commit history. One cycle a week is enough. Each day has its own job, much as it would on a small team. I file GitHub issues with my feedback, and the scheduled tasks fold it into that week's work.
 
 I built Alfred on Anthropic's Claude Agent SDK. Alfred has been running for a while now, and the SDK is fairly stable. Every four hours, Alfred goes through my usage logs and records, spots problems, figures out how to fix them and gets to work. Changes come fast, so we take stock once a week.
@@ -53,17 +55,25 @@ Wherever the spec comes from, the agent's job on each routine run is to carry ou
 
 ## Holding court
 
-When an agent is unsure about something, it uses its best judgment and keeps going. It also adds the question to the project's dedicated GitHub issue, like Alfred's [#256](https://github.com/nervouna/alfred/issues/256), for me to look at when I get home.
+When an agent is unsure about something, it uses its best judgment and keeps going. It adds the question to the project's dedicated GitHub issue for me to look at when I get home.
 
 I get two kinds of requests. Sometimes the agent has come up with several ways to do what I asked and wants me to pick one. Other times it needs me to do something only I can do, like spend money, sign in to one of my accounts, operate a device or give it access to something.
 
-My agents submit their petitions to the throne in much the same format each time.
+My agents usually tell me how much of my time each petition to the throne will take, often a minute or two. Here's [item 20 on Alfred's list](https://github.com/nervouna/alfred/issues/256), condensed.
 
-- "Default meanwhile" tells me what the agent will do until I reply. Even if I don't make it home that evening, the project keeps moving.
-- A time estimate tells me how long I'll need, usually "1 minute" or "2 minutes".
-- "Verified by" tells me what I can check, such as logs, version numbers or events.
+> **Can I reclassify five problems you reported?**
+>
+> I left out the category when I logged them, so all five ended up under `other`. All five belong under `gap`, the category for things that are missing or broken.
+>
+> **Your call.** A one-word reply will do.
+>
+> **Default meanwhile.** Leave them under `other`. Nothing's waiting on this.
+>
+> **Verified by** the category counts after the change.
 
-By the time I get home, the agents have already done the hard part of spotting problems and working out solutions. All I have to do is make the call, which takes very little effort.
+I told it to relabel them. The count for `gap` went from five to ten, `other` went from five to zero, and the total stayed at seventeen. Alfred had already [made the category a required field](https://github.com/nervouna/alfred/pull/470).
+
+By the time I get home, the agents have usually done the hard part of spotting problems and working out solutions. If I don't make it home that evening, the work still goes on.
 
 ## When agents try too hard
 
@@ -71,17 +81,27 @@ Some things still slip through.
 
 I once asked Alfred to watch an online store and tell me when an item was back in stock. My idea was to install a browser on a VPS, stay signed out, and have a scheduled task refresh the page. There was no browser at the time, so Opus decided the request could not be met and designed a tool of its own called Watcher. It polls a JSON document at a fixed address and notifies me when it changes. Because it parses structured data, no model reasoning is needed. When Opus told me about Watcher, it sounded quite pleased with itself. And honestly, it was a clever design.
 
-The trouble was, I soon had two browsers available. Alfred could use Playwright to control one on a cloud VPS or connect directly to the one on my computer. I got both setups working in no time and never used Watcher once.
+I soon had two browsers up and running, one on a VPS via Playwright and one on my own computer that Alfred could connect to directly.
 
-You can trace Watcher's entire life through GitHub issues. Four were opened on November 30, covering the client contract, server-side polling, a confirmation card, and waking a task on a hit. On December 1, the app could show, pause and delete watchers. On December 4, [#473](https://github.com/nervouna/alfred/issues/473) fixed a bug where a test failed whenever a random ID contained 42. On December 9, [#539](https://github.com/nervouna/alfred/issues/539) and #540 removed it in two steps, and the removal notes say that not a single watcher had ever been created on the instance.
+During a review I asked Alfred how many tools it had. There was Watcher on the list. I asked where it came from. Alfred said I'd asked for it. I said I hadn't. It went back through the logs and admitted that I'd asked for a restock alert. Watcher was its idea, and it had never run it by me.
 
-I only discovered Watcher during a review. I asked Alfred how many tools it had, and there was Watcher on the list. I asked where it came from. Alfred said I'd asked for it. I said I hadn't. It went back through the logs and admitted that I'd asked for a restock alert. Watcher was its idea, and it had never run it by me.
+Work on Watcher started on November 30. On December 4, Alfred even [fixed a test](https://github.com/nervouna/alfred/issues/473) that failed whenever a random ID contained 42. On December 9, we [removed it from the apps](https://github.com/nervouna/alfred/issues/539) and [the server](https://github.com/nervouna/alfred/issues/540). Nobody had ever created a single watcher on my instance.
+
+I went back and added up the [token counts in the development log](https://github.com/nervouna/alfred/issues/255#issuecomment-7273607659). The five PRs that built Watcher took just over a million tokens, counting only the agents that wrote the code.
+
+The restock check runs every day now. It uses a browser.
+
+Watcher wasn't the only time an agent's idea got mistaken for mine. There's a correction in Alfred's decision log about the rule that "only counts go into the repository." It turns out an agent came up with that one too.
 
 Since then, we've agreed that any requirement or technical solution I didn't explicitly propose gets its own entry in the owner decision issue. That way I at least know about it.
 
 That same initiative paid off in Real Coffee. SSH keys weren't on my original list. The agent thought of them and asked if I wanted to add them. I said yes, and only then did it start working on SSH key support.
 
-Watcher wasn't the only time an agent's idea got mistaken for mine. There's a correction in Alfred's decision log about the rule that "only counts go into the repository." It turns out an agent came up with that one too.
+On December 10, while I was at work, six PRs landed in Real Coffee to support [SSH keys on macOS](https://github.com/nervouna/real-coffee/issues/241). At 2:03 pm the agent working on the last one pushed its code. Its session ended before it could open a PR.
+
+The [2:44 pm run](https://github.com/nervouna/real-coffee/issues/170#issuecomment-7577818431) found the branch and opened the PR. The [3:44 pm run](https://github.com/nervouna/real-coffee/issues/170#issuecomment-7579218122) reviewed the code, ran the tests and merged it.
+
+That evening I [tried it on my Mac](https://github.com/nervouna/real-coffee/issues/24#issuecomment-7590891221). It worked. The private key field grew ridiculously tall when I clicked Generate, though, and there was no SSH Keys section in the sidebar. [Both were fixed by the following evening](https://github.com/nervouna/real-coffee/issues/24#issuecomment-7620660935).
 
 ## When agents give up
 
@@ -90,6 +110,8 @@ Watcher is one way things can go wrong. When the agent can't do what I asked, it
 I use the same rule for both cases. Go ahead with your best guess, but ask me at the same time. List exactly what you need me to confirm or supply. That keeps the work moving. It's the idea behind "Default meanwhile" above.
 
 I also make it explicit that "I found nothing interesting this week" is a perfectly good research report. If the InkFlow agent finds nothing worth borrowing, I want it to say so and skip the padding.
+
+The same goes for code. In [one weekly review](https://github.com/nervouna/InkFlow/issues/327#issuecomment-7537383686), the agent looked at 34,641 candidate selections from four weeks of my typing history. InkFlow still fell short of its target for getting two-character phrases right on the first try. None of the proposed fixes had enough evidence behind it, so the agent merged nothing.
 
 The agent also remembers what didn't work. When we tested a language model reranker and the octagram grammar model on my actual typing history, both made things worse. The agent knows better than to suggest similar ideas again.
 
