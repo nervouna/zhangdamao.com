@@ -1,11 +1,10 @@
 Title: Putting Agents on Shifts
+Lang: en
 Date: 2026-12-11 03:00
 Slug: agents-on-a-schedule
 Category: Notes
 Tags: AI, Workflow, Agent
 Summary: My agents work on a schedule. I try to keep up.
-
-点击前往[中文版]({filename}agents-on-a-schedule-cn.md)。
 
 I've been trying out a new workflow. I put my agents on a schedule and let them get on with my side projects and some of my research. They document their findings and collect questions for me in a single dedicated issue per project. I go to work during the day and hold court when I get home in the evening. Every so often we sit down to review how things are going and adjust course. I've enjoyed it more and gotten better results than I expected.
 

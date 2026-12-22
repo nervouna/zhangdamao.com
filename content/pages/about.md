@@ -1,4 +1,5 @@
 Title: About Me
+Lang: en
 Date: 2023-05-11
 Modified: 2026-11-21
 Slug: about-me

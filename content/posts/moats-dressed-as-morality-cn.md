@@ -1,11 +1,10 @@
 Title: 护城河上立牌坊
+Lang: zh
 Date: 2026-11-21 13:00
 Slug: moats-dressed-as-morality-cn
 Category: Notes
 Tags: Zeitgeist, AI
 Summary: 商业竞争不丢人，丢人的是把生意包装成圣战。
-
-[English version]({filename}moats-dressed-as-morality.md).
 
 最近 OpenAI 和 Anthropic 接连发文，要把模型蒸馏当成安全问题和国家安全问题来处理。我读完的感受是，这些文章名义上谈安全，实际上是在抢先给行业制定规则。
 

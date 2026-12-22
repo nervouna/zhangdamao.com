@@ -1,11 +1,10 @@
 Title: 给 Agent 排个班
+Lang: zh
 Date: 2026-12-11 03:00
 Slug: agents-on-a-schedule-cn
 Category: Notes
 Tags: AI, Workflow, Agent
 Summary: 通过定时任务驱动 agent 自主工作，同时尽量赶上 agent 的脚步。
-
-[English version]({filename}agents-on-a-schedule.md).
 
 我在实践一种新的工作流。现在，我的业余项目和一部分研究工作，都开始通过定时任务驱动 agent 自主推进。Agent 定时定点工作，结果写成文档，拿不准的事情汇总到一个固定的 issue 里等我决策。我白天上班，晚上回来上朝；定期复盘调整方向。试跑一段时间之后，我发现不管是体验还是成果，都超越预期。
 

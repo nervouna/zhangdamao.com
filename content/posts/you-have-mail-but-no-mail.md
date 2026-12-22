@@ -1,4 +1,5 @@
 Title: "You Have Mail" But No Mail on Mac
+Lang: en
 Date: 2026-03-27
 Slug: you-have-mail-but-no-mail-on-mac
 Category: Tools

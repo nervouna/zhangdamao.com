@@ -1,4 +1,5 @@
 Title: YouTube Video Summarizer
+Lang: en
 Category: Projects
 Date: 2023-07-03
 Tags: Python, YouTube, OpenAI

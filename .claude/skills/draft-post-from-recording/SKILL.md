@@ -32,7 +32,7 @@ The author usually reacts to things they have read. Before writing:
 
 - Open with the author's own argument. Background and summaries of other people's writing come later and stay short.
 - Regroup the spoken points by topic. Do not add claims the author did not make; if an argument needs a step they skipped, raise it with them first.
-- Create `content/posts/<slug>-cn.md` with the usual metadata. Leave `Status: draft` off so the Cloudflare preview renders it.
+- Create `content/posts/<slug>-cn.md` with the usual metadata, including `Lang: zh`. Leave `Status: draft` off so the Cloudflare preview renders it.
 - Run the CI build, commit, push, and open a PR that says it is not ready to merge. Give the author the preview URL.
 
 ## 4. Revise with the author
@@ -43,7 +43,7 @@ The author edits the file on the PR branch and often rewrites headings and endin
 
 Start only after the author approves the Chinese text.
 
-- Create `content/posts/<slug>.md` with the same `Date`, and cross-link the two files as described in `AGENTS.md`.
+- Create `content/posts/<slug>.md` with the same `Date` and `Lang: en`, as described in `AGENTS.md`.
 - Translate for meaning. Chinese idioms and literary allusions rarely survive literally: rewrite them, and list every place where the English departs from the Chinese when handing the draft over.
 - Keep both versions in step. A structural change to one is made to the other in the same commit.
 

@@ -1,24 +1,27 @@
 {% extends "base.html" %}
 
 {% block content %}
+{% set current_lang = article.lang %}
+{% set ui = UI[current_lang] %}
+{% set tax_prefix = 'zh/' if current_lang == 'zh' else '' %}
 <article class="row article">
   <aside class="article-side">
     {{ article.plate }}
     <dl class="article-meta">
       <div>
-        <dt class="label">Date</dt>
+        <dt class="label">{{ ui.date }}</dt>
         <dd><time datetime="{{ article.date.isoformat() }}">{{ article.date.strftime('%Y.%m.%d') }}</time></dd>
       </div>
       {% if article.category %}
       <div>
-        <dt class="label">Category</dt>
-        <dd><a href="{{ SITEURL }}/{{ article.category.url }}">{{ article.category }}</a></dd>
+        <dt class="label">{{ ui.category }}</dt>
+        <dd><a href="{{ SITEURL }}/{{ tax_prefix }}{{ article.category.url }}">{{ article.category }}</a></dd>
       </div>
       {% endif %}
       {% if article.tags %}
       <div>
-        <dt class="label">Tags</dt>
-        <dd>{% for tag in article.tags %}<a href="{{ SITEURL }}/{{ tag.url }}">{{ tag }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</dd>
+        <dt class="label">{{ ui.tags }}</dt>
+        <dd>{% for tag in article.tags %}<a href="{{ SITEURL }}/{{ tax_prefix }}{{ tag.url }}">{{ tag }}</a>{% if not loop.last %}{% if current_lang == 'zh' %}、{% else %}, {% endif %}{% endif %}{% endfor %}</dd>
       </div>
       {% endif %}
     </dl>

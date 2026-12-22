@@ -1,4 +1,5 @@
 Title: Flutter Startup Shows a Flashing Black Screen
+Lang: en
 Date: 2022-09-22
 Slug: mysterous-black-screen-with-flutter-ios
 Category: Coding

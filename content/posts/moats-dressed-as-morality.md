@@ -1,11 +1,10 @@
 Title: Monuments to Virtue, Built on a Moat
+Lang: en
 Date: 2026-11-21 13:00
 Slug: moats-dressed-as-morality
 Category: Notes
 Tags: Zeitgeist, AI
 Summary: Competing for business is nothing to be ashamed of. Dressing it up as a holy war is.
-
-点击前往[中文版]({filename}moats-dressed-as-morality-cn.md)。
 
 OpenAI and Anthropic have been publishing one piece after another arguing that model distillation should be handled as a safety problem and a national security problem. My reading is that these pieces talk about safety while writing the rules of the industry before anyone else can.
 
