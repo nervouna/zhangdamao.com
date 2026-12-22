@@ -1,4 +1,5 @@
 Title: Automating Blog Post Metadata Generation with GitPython and OpenAI
+Lang: en
 Category: Coding
 Tags: GitPython, OpenAI, automation, metadata, blog
 Summary: I automated the generation of blog post metadata using GitPython to find new posts and OpenAI's API to generate the metadata.

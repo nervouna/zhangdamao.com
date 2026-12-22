@@ -1,4 +1,5 @@
 Title: 吾等不觉得好笑
+Lang: zh
 Category: Notes
 Date: 2023-05-17 14:00
 Tags: Zeitgeist

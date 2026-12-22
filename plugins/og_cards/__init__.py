@@ -20,6 +20,7 @@ CJK_FONT = FONT_DIR / "GlowSansSC-Normal-Heavy.otf"
 WIDTH, HEIGHT = 1200, 630
 MARGIN = 80
 DEFAULT_CARD = "og/default.png"
+DEFAULT_CARD_ZH = "og/default-zh.png"
 
 # sRGB equivalents of the light-theme tokens in the theme's style.css.
 PAGE = "#f9fbfc"
@@ -220,6 +221,7 @@ def _all_articles(generator):
 def assign_cards(generator):
     """Tell templates which image each article should advertise."""
     generator.context["OG_DEFAULT_IMAGE"] = DEFAULT_CARD
+    generator.context["OG_DEFAULT_IMAGE_ZH"] = DEFAULT_CARD_ZH
     for article in _all_articles(generator):
         custom = article.metadata.get("image")
         article.og_image = custom.lstrip("/") if custom else _card_path(article)
@@ -237,6 +239,15 @@ def write_cards(generator, writer):
         site_name,
         "",
         settings.get("SITESUBTITLE", ""),
+        domain,
+        generator.context["DEFAULT_PLATE_CIRCLES"],
+        mark,
+    )
+    render_card(
+        output / DEFAULT_CARD_ZH,
+        site_name,
+        "",
+        settings.get("SITESUBTITLE_ZH", settings.get("SITESUBTITLE", "")),
         domain,
         generator.context["DEFAULT_PLATE_CIRCLES"],
         mark,

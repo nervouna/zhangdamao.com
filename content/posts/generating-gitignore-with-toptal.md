@@ -1,4 +1,5 @@
 Title: Simplify Your Project Setup with Gitignore.io
+Lang: en
 Category: Coding
 Tags: gitignore, command line, project setup, version control, productivity
 Summary: I share how to use Gitignore.io to generate a .gitignore file for your project, simplifying your setup process.

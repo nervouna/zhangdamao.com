@@ -1,4 +1,5 @@
 Title: VSCode Azure Extension Sign-In Issue
+Lang: en
 Date: 2023-06-28 00:54
 Slug: azure-vscode-sign-in-issue
 Category: Tools

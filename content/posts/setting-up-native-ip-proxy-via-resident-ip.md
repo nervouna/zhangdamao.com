@@ -1,10 +1,9 @@
 Title: Setting Up Native IP Proxy via Resident IP
+Lang: en
 Date: 2023-05-11 16:04
 Category: Digital Nomad
 Tags: Proxy, Cloudflare, Gost, Certbot, Shadowsocks
 Summary: Connecting to location restricted services using a chain of proxies.
-
-点击前往[中文版教程](setting-up-native-ip-proxy-via-resident-ip-cn.html)。
 
 Many American services such as OpenAI and Netflix have banned large numbers of data center IPs, which means that the method of accessing these services by renting a VPS to set up a proxy server has become ineffective.
 

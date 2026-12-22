@@ -1,4 +1,5 @@
 Title: Optimizing Your Zsh Config on Mac
+Lang: en
 Date: 2026-03-26
 Slug: optimizing-zsh-config-on-mac
 Category: Coding

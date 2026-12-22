@@ -1,4 +1,5 @@
 Title: Cleaning Up Pythons on Your Mac
+Lang: en
 Date: 2023-05-23
 Slug: clean-pythons-on-mac
 Category: Coding

@@ -1,4 +1,5 @@
 Title: Rewriting My Post Header Generator Around Ollama
+Lang: en
 Category: Coding
 Tags: ollama, pelican, python, automation, llm
 Summary: I rewrote my post metadata generator to use Ollama only and made it simpler to debug.

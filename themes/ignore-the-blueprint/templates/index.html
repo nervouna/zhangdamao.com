@@ -3,12 +3,15 @@
 {% block nav_blog %}{% if not category and not tag and not author %} aria-current="page"{% endif %}{% endblock %}
 
 {% block content %}
+{% set current_lang = CURRENT_LANG|default('en') %}
+{% set ui = UI[current_lang] %}
+{% set tax_prefix = 'zh/' if current_lang == 'zh' else '' %}
 {% if category %}
-<div class="row intro"><p><span class="label">Category</span><strong>{{ category }}</strong></p></div>
+<div class="row intro"><p><span class="label">{{ ui.category }}</span><strong>{{ category }}</strong></p></div>
 {% elif tag %}
-<div class="row intro"><p><span class="label">Tag</span><strong>{{ tag }}</strong></p></div>
+<div class="row intro"><p><span class="label">{{ ui.tag }}</span><strong>{{ tag }}</strong></p></div>
 {% elif author %}
-<div class="row intro"><p><span class="label">Author</span><strong>{{ author }}</strong></p></div>
+<div class="row intro"><p><span class="label">{{ ui.author }}</span><strong>{{ author }}</strong></p></div>
 {% elif articles_page.number == 1 and SITESUBTITLE %}
 <div class="row intro"><p>{{ SITESUBTITLE }}</p></div>
 {% endif %}
@@ -24,7 +27,7 @@
         <div class="post-meta">
           <time class="post-date" datetime="{{ article.date.isoformat() }}">{{ article.date.strftime('%m.%d') }}</time>
           {% if article.category %}
-          <a class="post-category label" href="{{ SITEURL }}/{{ article.category.url }}">{{ article.category }}</a>
+          <a class="post-category label" href="{{ SITEURL }}/{{ tax_prefix }}{{ article.category.url }}">{{ article.category }}</a>
           {% endif %}
         </div>
         <h3 class="post-title">
@@ -42,18 +45,18 @@
 {% endfor %}
 
 {% if articles_page.has_other_pages() %}
-<nav class="row pagination" aria-label="Pagination">
+<nav class="row pagination" aria-label="{{ ui.pagination }}">
   <div class="pagination-inner">
     {% if articles_page.has_previous() %}
-    <a class="pagination-prev" href="{{ SITEURL }}/{{ articles_previous_page.url }}">← Newer</a>
+    <a class="pagination-prev" href="{{ SITEURL }}/{{ articles_previous_page.url }}">{{ ui.newer }}</a>
     {% else %}
-    <span class="pagination-prev pagination-inactive">← Newer</span>
+    <span class="pagination-prev pagination-inactive">{{ ui.newer }}</span>
     {% endif %}
     <span class="pagination-info">{{ articles_page.number }} / {{ articles_page.paginator.num_pages }}</span>
     {% if articles_page.has_next() %}
-    <a class="pagination-next" href="{{ SITEURL }}/{{ articles_next_page.url }}">Older →</a>
+    <a class="pagination-next" href="{{ SITEURL }}/{{ articles_next_page.url }}">{{ ui.older }}</a>
     {% else %}
-    <span class="pagination-next pagination-inactive">Older →</span>
+    <span class="pagination-next pagination-inactive">{{ ui.older }}</span>
     {% endif %}
   </div>
 </nav>
@@ -61,7 +64,7 @@
 
 {% else %}
 <div class="row empty-state">
-  <p class="row-main">Nothing here yet. Check back soon.</p>
+  <p class="row-main">{{ ui.empty }}</p>
 </div>
 {% endif %}
 {% endblock %}

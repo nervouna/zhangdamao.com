@@ -1,4 +1,5 @@
 Title: Build a static site via Pelican
+Lang: en
 Date: 2022-09-06 21:30:14
 Slug: build-a-static-site-via-pelican
 Category: Coding

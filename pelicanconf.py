@@ -4,6 +4,7 @@ from pathlib import Path
 AUTHOR = 'ZHANG Damao'
 SITENAME = 'Ignore the Blueprint'
 SITESUBTITLE = 'A blog about programming, life and everything.'
+SITESUBTITLE_ZH = '写编程、生活，以及其他一切。'
 SITEURL = 'https://zhangdamao.com'
 DISPLAY_CATEGORIES_ON_MENU = False
 DELETE_OUTPUT_DIRECTORY = True
@@ -32,15 +33,21 @@ THEME_VERSION = hashlib.sha1(
 ).hexdigest()[:8]
 
 PLUGIN_PATHS = ['plugins']
-PLUGINS = ['plates', 'og_cards', 'title_font']
+PLUGINS = ['plates', 'og_cards', 'title_font', 'i18n']
 PYGMENTS_RST_OPTIONS = {'linenos': 'table'}
 
 ARTICLE_PATHS = ['posts']
 ARTICLE_URL = 'blog/{date:%Y}/{date:%m}/{date:%d}/{slug}.html'
 ARTICLE_SAVE_AS = ARTICLE_URL
+# Keep translated articles on the same URL pattern as English ones so the
+# existing `-cn` addresses do not change.
+ARTICLE_LANG_URL = ARTICLE_URL
+ARTICLE_LANG_SAVE_AS = ARTICLE_SAVE_AS
 
 PAGE_URL = '{slug}/'
 PAGE_SAVE_AS = '{slug}/index.html'
+PAGE_LANG_URL = 'zh/{slug}/'
+PAGE_LANG_SAVE_AS = 'zh/{slug}/index.html'
 
 # Feed generation is usually not desired when developing
 FEED_ALL_ATOM = 'feed/all_atom.xml'

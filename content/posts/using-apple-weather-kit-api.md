@@ -1,4 +1,5 @@
 Title: Using Apple's WeatherKit REST API
+Lang: en
 Date: 2023-07-10 08:49
 Slug: using-apple-weather-kit-api
 Category: Coding

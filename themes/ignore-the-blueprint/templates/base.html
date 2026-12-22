@@ -1,12 +1,85 @@
+{% set current_lang = CURRENT_LANG|default(article.lang if article else (page.lang if page else 'en')) %}
+{% set ui = UI[current_lang] %}
+{% set html_lang = 'zh-Hans' if current_lang == 'zh' else 'en' %}
+{% set home_path = '/zh/' if current_lang == 'zh' else '/' %}
+{% set about_path = '/zh/about-me/' if current_lang == 'zh' else '/about-me/' %}
+{% set other_lang = 'en' if current_lang == 'zh' else 'zh' %}
+{% set other_home = '/zh/' if other_lang == 'zh' else '/' %}
+{% set other_about = '/zh/about-me/' if other_lang == 'zh' else '/about-me/' %}
+{% set tax_prefix = 'zh/' if current_lang == 'zh' else '' %}
+{% set other_tax_prefix = 'zh/' if other_lang == 'zh' else '' %}
+{% if article %}
+  {% set switch_path = '/' ~ article.counterpart.url if article.counterpart else other_home %}
+{% elif page and page.translations %}
+  {% set switch_path = '/' ~ page.translations[0].url %}
+{% elif page and page.slug == 'about-me' %}
+  {% set switch_path = other_about %}
+{% elif category %}
+  {% set switch_path = '/' ~ other_tax_prefix ~ category.url if (other_lang == 'en' or category.slug in ZH_CATEGORY_SLUGS) else other_home %}
+{% elif tag %}
+  {% set switch_path = '/' ~ other_tax_prefix ~ tag.url if (other_lang == 'en' or tag.slug in ZH_TAG_SLUGS) else other_home %}
+{% else %}
+  {% set switch_path = other_home %}
+{% endif %}
+{% set feed_path = 'feed/zh_atom.xml' if current_lang == 'zh' else FEED_ALL_ATOM %}
+{% set default_og = OG_DEFAULT_IMAGE_ZH if current_lang == 'zh' else OG_DEFAULT_IMAGE %}
 <!DOCTYPE html>
-<html lang="{{ DEFAULT_LANG }}">
+<html lang="{{ html_lang }}">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    (function () {
+      var KEY = "lang";
+      var zhCategories = {{ ZH_CATEGORY_SLUGS|default([])|tojson }};
+      var zhTags = {{ ZH_TAG_SLUGS|default([])|tojson }};
+      function stored() {
+        try { return localStorage.getItem(KEY); } catch (e) { return null; }
+      }
+      function systemLang() {
+        var list = navigator.languages && navigator.languages.length
+          ? navigator.languages
+          : [navigator.language || navigator.userLanguage || ""];
+        for (var i = 0; i < list.length; i++) {
+          var tag = String(list[i] || "").toLowerCase();
+          if (tag === "zh" || tag.indexOf("zh-") === 0) return "zh";
+          if (tag === "en" || tag.indexOf("en-") === 0) return "en";
+        }
+        return "en";
+      }
+      function listingTarget(path, lang) {
+        var clean = path.replace(/\/index\.html$/, "/");
+        if (lang === "zh") {
+          if (clean === "/" || /^\/index\d+\.html$/.test(clean)) return "/zh/";
+          if (clean === "/about-me" || clean === "/about-me/") return "/zh/about-me/";
+          var cat = clean.match(/^\/category\/([^/]+)\.html$/);
+          if (cat) return zhCategories.indexOf(cat[1]) >= 0 ? "/zh/category/" + cat[1] + ".html" : "/zh/";
+          var tag = clean.match(/^\/tag\/([^/]+)\.html$/);
+          if (tag) return zhTags.indexOf(tag[1]) >= 0 ? "/zh/tag/" + tag[1] + ".html" : "/zh/";
+        }
+        if (lang === "en") {
+          if (clean === "/zh" || clean === "/zh/" || /^\/zh\/index\d+\.html$/.test(clean)) return "/";
+          if (clean === "/zh/about-me" || clean === "/zh/about-me/") return "/about-me/";
+          var zhCat = clean.match(/^\/zh\/category\/([^/]+)\.html$/);
+          if (zhCat) return "/category/" + zhCat[1] + ".html";
+          var zhTag = clean.match(/^\/zh\/tag\/([^/]+)\.html$/);
+          if (zhTag) return "/tag/" + zhTag[1] + ".html";
+        }
+        return null;
+      }
+      var saved = stored();
+      var preferred = saved || systemLang();
+      var target = listingTarget(location.pathname, preferred);
+      if (!saved && preferred === "en") target = null;
+      if (target && target !== location.pathname && target + "index.html" !== location.pathname) {
+        location.replace(target + location.search + location.hash);
+      }
+    })();
+  </script>
   {% if article and article.title %}
   <title>{{ article.title }} — {{ SITENAME }}</title>
   {% elif page and page.title %}
-  <title>{{ page.title }} — {{ SITENAME }}</title>
+  <title>{% if page.slug == 'page-not-found' %}{{ ui.not_found_title }}{% else %}{{ page.title }}{% endif %} — {{ SITENAME }}</title>
   {% else %}
   <title>{{ SITENAME }}</title>
   {% endif %}
@@ -21,13 +94,13 @@
     {% set meta_title = page.title|striptags %}
     {% set meta_description = (page.metadata.get('summary') or SITESUBTITLE)|striptags|trim %}
     {% set meta_url = SITEURL ~ '/' ~ page.url %}
-    {% set meta_image = OG_DEFAULT_IMAGE %}
+    {% set meta_image = default_og %}
     {% set meta_type = 'website' %}
   {% else %}
     {% set meta_title = SITENAME %}
     {% set meta_description = SITESUBTITLE %}
-    {% set meta_url = SITEURL ~ '/' %}
-    {% set meta_image = OG_DEFAULT_IMAGE %}
+    {% set meta_url = SITEURL ~ home_path %}
+    {% set meta_image = default_og %}
     {% set meta_type = 'website' %}
   {% endif %}
   {% if meta_image and not meta_image.startswith('http') %}
@@ -56,6 +129,17 @@
   <meta name="twitter:site" content="@{{ TWITTER_USERNAME }}" />
   <meta name="twitter:creator" content="@{{ TWITTER_USERNAME }}" />
   {% endif %}
+  {% if article and article.counterpart %}
+  <link rel="alternate" hreflang="{{ article.lang }}" href="{{ SITEURL }}/{{ article.url }}" />
+  <link rel="alternate" hreflang="{{ article.counterpart.lang }}" href="{{ SITEURL }}/{{ article.counterpart.url }}" />
+  {% elif page and page.translations %}
+  <link rel="alternate" hreflang="{{ page.lang }}" href="{{ SITEURL }}/{{ page.url }}" />
+  <link rel="alternate" hreflang="{{ page.translations[0].lang }}" href="{{ SITEURL }}/{{ page.translations[0].url }}" />
+  {% else %}
+  <link rel="alternate" hreflang="en" href="{{ SITEURL }}/" />
+  <link rel="alternate" hreflang="zh-Hans" href="{{ SITEURL }}/zh/" />
+  {% endif %}
+  <link rel="alternate" hreflang="x-default" href="{{ SITEURL }}/" />
 
   {% block extra_head %}{% endblock %}
 
@@ -74,8 +158,8 @@
 
   <link rel="stylesheet" href="{{ SITEURL }}/theme/css/style.css?v={{ THEME_VERSION }}" />
 
-  {% if FEED_ALL_ATOM %}
-  <link rel="alternate" type="application/atom+xml" title="{{ SITENAME }} Atom Feed" href="{{ SITEURL }}/{{ FEED_ALL_ATOM }}" />
+  {% if feed_path %}
+  <link rel="alternate" type="application/atom+xml" title="{{ SITENAME }} Atom Feed" href="{{ SITEURL }}/{{ feed_path }}" />
   {% endif %}
 
   <link rel="icon" href="{{ SITEURL }}/favicon.ico" sizes="32x32" />
@@ -85,13 +169,17 @@
 <body>
   <header class="site-header">
     <div class="wrap">
-      <a class="site-name" href="{{ SITEURL }}/">{{ SITE_MARK }}{{ SITENAME }}</a>
+      <a class="site-name" href="{{ SITEURL }}{{ home_path }}">{{ SITE_MARK }}{{ SITENAME }}</a>
       <nav class="site-nav">
-        <a href="{{ SITEURL }}/"{% block nav_blog %}{% endblock %}>Blog</a>
-        <a href="{{ SITEURL }}/about-me/"{% block nav_about %}{% endblock %}>About</a>
+        <a href="{{ SITEURL }}{{ home_path }}"{% block nav_blog %}{% endblock %}>{{ ui.blog }}</a>
+        <a href="{{ SITEURL }}{{ about_path }}"{% block nav_about %}{% endblock %}>{{ ui.about }}</a>
         {% for title, url in MENUITEMS %}
-        <a href="{{ url }}">{{ title }}</a>
+        <a href="{{ url }}">{{ ui.projects }}</a>
         {% endfor %}
+        <span class="lang-switch" role="navigation" aria-label="{{ ui.switch_label }}">
+          <a href="{% if current_lang == 'en' %}#{% else %}{{ SITEURL }}{{ switch_path }}{% endif %}" data-set-lang="en" hreflang="en" lang="en"{% if current_lang == 'en' %} aria-current="true"{% endif %}>EN</a>
+          <a href="{% if current_lang == 'zh' %}#{% else %}{{ SITEURL }}{{ switch_path }}{% endif %}" data-set-lang="zh" hreflang="zh-Hans" lang="zh"{% if current_lang == 'zh' %} aria-current="true"{% endif %}>中文</a>
+        </span>
       </nav>
     </div>
   </header>
@@ -107,11 +195,18 @@
         {% for name, url in SOCIAL %}
         <a href="{{ url }}">{{ name }}</a>
         {% endfor %}
-        {% if FEED_ALL_ATOM %}
-        <a href="{{ SITEURL }}/{{ FEED_ALL_ATOM }}">Atom Feed</a>
+        {% if feed_path %}
+        <a href="{{ SITEURL }}/{{ feed_path }}">{{ ui.feed }}</a>
         {% endif %}
       </div>
     </div>
   </footer>
+  <script>
+    document.querySelectorAll("[data-set-lang]").forEach(function (link) {
+      link.addEventListener("click", function () {
+        try { localStorage.setItem("lang", link.getAttribute("data-set-lang")); } catch (e) {}
+      });
+    });
+  </script>
 </body>
 </html>

@@ -8,12 +8,61 @@
 <article class="row page">
   <div class="row-main">
     <header class="page-header">
-      <h1 class="page-title">{{ page.title }}</h1>
+      <h1 class="page-title" data-en="{{ UI.en.not_found_title }}" data-zh="{{ UI.zh.not_found_title }}">{{ page.title }}</h1>
     </header>
 
     <div class="page-content">
-      {{ page.content }}
+      <p data-en="{{ UI.en.not_found }}" data-zh="{{ UI.zh.not_found }}">{{ page.content|striptags }}</p>
     </div>
   </div>
 </article>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var KEY = "lang";
+    var saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (e) {}
+    var lang = saved;
+    if (!lang) {
+      var list = navigator.languages && navigator.languages.length
+        ? navigator.languages
+        : [navigator.language || ""];
+      lang = "en";
+      for (var i = 0; i < list.length; i++) {
+        var tag = String(list[i] || "").toLowerCase();
+        if (tag === "zh" || tag.indexOf("zh-") === 0) { lang = "zh"; break; }
+        if (tag === "en" || tag.indexOf("en-") === 0) { lang = "en"; break; }
+      }
+    }
+    var ui = lang === "zh"
+      ? { blog: "博客", about: "关于", projects: "项目 ↗\uFE0E", feed: "Atom 订阅", home: "/zh/", aboutUrl: "/zh/about-me/", title: "页面不存在 — {{ SITENAME }}", htmlLang: "zh-Hans", feedUrl: "/feed/zh_atom.xml" }
+      : { blog: "Blog", about: "About", projects: "Projects ↗\uFE0E", feed: "Atom Feed", home: "/", aboutUrl: "/about-me/", title: "Page not found — {{ SITENAME }}", htmlLang: "en", feedUrl: "/feed/all_atom.xml" };
+    document.documentElement.lang = ui.htmlLang;
+    document.title = ui.title;
+    document.querySelectorAll("[data-zh]").forEach(function (node) {
+      node.textContent = node.getAttribute(lang === "zh" ? "data-zh" : "data-en");
+    });
+    var name = document.querySelector(".site-name");
+    if (name) name.setAttribute("href", ui.home);
+    var nav = document.querySelectorAll(".site-nav > a");
+    if (nav[0]) { nav[0].textContent = ui.blog; nav[0].setAttribute("href", ui.home); }
+    if (nav[1]) { nav[1].textContent = ui.about; nav[1].setAttribute("href", ui.aboutUrl); }
+    if (nav[2]) { nav[2].textContent = ui.projects; }
+    document.querySelectorAll("[data-set-lang]").forEach(function (link) {
+      var target = link.getAttribute("data-set-lang");
+      if (target === lang) {
+        link.setAttribute("href", "#");
+        link.setAttribute("aria-current", "true");
+      } else {
+        link.setAttribute("href", target === "zh" ? "/zh/" : "/");
+        link.removeAttribute("aria-current");
+      }
+    });
+    document.querySelectorAll('a[href*="atom.xml"]').forEach(function (link) {
+      link.setAttribute("href", ui.feedUrl);
+      if (link.textContent.indexOf("Atom") !== -1 || link.textContent.indexOf("订阅") !== -1) {
+        link.textContent = ui.feed;
+      }
+    });
+  });
+</script>
 {% endblock %}

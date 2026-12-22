@@ -1,4 +1,5 @@
 Title: 通过家庭IP搭建原生IP代理
+Lang: zh
 Date: 2023-05-11 16:04
 Slug: setting-up-native-ip-proxy-via-resident-ip-cn
 Category: Digital Nomad

@@ -1,4 +1,5 @@
 Title: Generating Post Summaries with Local LLMs Using Ollama
+Lang: en
 Category: Coding
 Tags: OpenAI, llama model, metadata generation, ollama, GitHub
 Summary: I started using a local llama model to generate post summaries instead of paying for OpenAI.
