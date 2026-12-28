@@ -1,0 +1,7 @@
+/pages/about-me.html /about-me/ 301
+/pages/about-me /about-me/ 301
+/category/note.html /category/notes 301
+/category/note /category/notes 301
+/category/server.html /category/tools 301
+/category/server /category/tools 301
+/feeds/all.atom.xml /feed/all_atom.xml 301
