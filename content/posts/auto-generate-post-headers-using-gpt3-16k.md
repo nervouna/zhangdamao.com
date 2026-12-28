@@ -90,6 +90,6 @@ I added a [configuration file][3] in the `.vscode` directory to run the script w
 
 [0]: https://blog.getpelican.com/
 [1]: https://en.wikipedia.org/wiki/Hallucination
-[2]: https://github.com/nervouna/zhangdamao.com/blob/main/generate_post_header.py
-[3]: https://github.com/nervouna/zhangdamao.com/blob/main/.vscode/launch.json
+[2]: https://github.com/nervouna/zhangdamao.com/blob/9f035722fd295d7d12f0331244594f0c2625ee47/generate_post_header.py
+[3]: https://github.com/nervouna/zhangdamao.com/blob/9f035722fd295d7d12f0331244594f0c2625ee47/.vscode/launch.json
 [4]: https://zhangdamao.com/blog/2026/03/22/rewriting-my-post-header-generator-around-ollama.html

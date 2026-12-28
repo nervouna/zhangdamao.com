@@ -15,7 +15,7 @@ You can find it on [GitHub](https://github.com/nervouna/YouTubeVideoSummarizer).
 
 I don't know when it started, but YouTube videos (especially technical videos) have become increasingly fancy. Almost every video has a 5-minute introduction, a 5-minute conclusion, and various exaggerated transition effects in between. A 1-hour video may only contain 10 minutes of actual information.
 
-For instance, this [lengthy video](https://www.youtube.com/watch?v=w-X_EQ2Xva4) used 1 hour and 14 minutes to explain how to make an API call. The same information can be acquired with a 10-minute read on the [OpenAI docs site](https://platform.openai.com/docs/quickstart/build-your-application).
+For instance, this [lengthy video](https://www.youtube.com/watch?v=w-X_EQ2Xva4) used 1 hour and 14 minutes to explain how to make an API call. The same information can be acquired with a 10-minute read on the [OpenAI docs site](https://developers.openai.com/api/docs/quickstart).
 
 Time is money, my friend. To save time skipping through the progress bar and watching at an accelerated speed, I came up with a small script. It fetches video content summaries in advance, and then I decide whether it's worth spending time watching.
 

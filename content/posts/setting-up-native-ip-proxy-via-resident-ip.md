@@ -4,7 +4,7 @@ Category: Digital Nomad
 Tags: Proxy, Cloudflare, Gost, Certbot, Shadowsocks
 Summary: Connecting to location restricted services using a chain of proxies.
 
-点击前往[中文版教程](setting-up-native-ip-proxy-via-resident-ip-cn.html)。
+点击前往[中文版教程](https://zhangdamao.com/blog/2023/05/11/setting-up-native-ip-proxy-via-resident-ip-cn)。
 
 Many American services such as OpenAI and Netflix have banned large numbers of data center IPs, which means that the method of accessing these services by renting a VPS to set up a proxy server has become ineffective.
 

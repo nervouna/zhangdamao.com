@@ -13,6 +13,7 @@ STATIC_PATHS = [
     'extra',
 ]
 EXTRA_PATH_METADATA = {
+    'extra/_redirects': {'path': '_redirects'},
     'extra/favicon.ico': {'path': 'favicon.ico'},
     'extra/favicon.svg': {'path': 'favicon.svg'},
     'extra/apple-touch-icon.png': {'path': 'apple-touch-icon.png'},
